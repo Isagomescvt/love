@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .heart-word {
+            position: absolute; color: #ffb3d9; font-family: sans-serif;
+            font-size: 20px; opacity: 0;
+            animation: fadeInOut 4s infinite linear;
+            .heart-word {
+    font-size: 2vmin; /* O texto cresce ou diminui proporcionalmente à tela */
+}
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+            body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Evita que o conteúdo que vazar crie barras de rolagem */
+}
+        }
+    </style>
+</head>
+<body>
+
+<div id="container"></div>
+
+<script>
+    const container = document.getElementById('container');
+    const text = "I love you";
+    
+    // Gera os pontos do coração usando a fórmula paramétrica
+    for (let i = 0; i < 60; i++) {
+        const span = document.createElement('div');
+        span.className = 'heart-word';
+        span.innerText = text;
+        
+        // Fórmula matemática para o coração
+        const t = (i / 60) * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        
+        span.style.left = `calc(50% + ${x * 20}px)`;
+        span.style.top = `calc(50% + ${y * 20}px)`;
+        span.style.animationDelay = `${i * 0.05}s`;
+
+        window.addEventListener('resize', () => {
+    // Limpa o container atual
+    container.innerHTML = '';
+    // Chama novamente a função que desenha os "I love you"
+    desenharCoracao();
+
+    // Define um multiplicador baseando-se na largura da tela
+const scale = Math.min(window.innerWidth, window.innerHeight) / 50;
+
+// Aplica no cálculo das posições
+span.style.setProperty('--x', (x * scale) + 'px');
+span.style.setProperty('--y', (y * scale) + 'px');
+});
+        
+        container.appendChild(span);
+    }
+</script>
+</body>
+</html>
